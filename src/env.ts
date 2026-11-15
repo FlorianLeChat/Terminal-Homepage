@@ -16,7 +16,7 @@ export const variables = defineEnvVars( {
     PUBLIC_ANALYTICS_ENDPOINT: {
         public: true,
         static: true,
-        description: "Base URL of the Umami analytics instance",
+        description: "Base URL of the Umami instance serving the analytics scripts",
         schema: ( value ) => value
     },
     PUBLIC_ANALYTICS_PROJECT_ID: {
@@ -25,10 +25,16 @@ export const variables = defineEnvVars( {
         description: "Umami website identifier",
         schema: ( value ) => value
     },
+    PUBLIC_ANALYTICS_ENVIRONMENT: {
+        public: true,
+        static: true,
+        description: "Environment name reported to Umami with each event",
+        schema: ( value ) => value || "development"
+    },
     PUBLIC_ANALYTICS_RESPECT_DNT: {
         public: true,
         static: true,
-        description: "Whether Umami respects the visitor's Do Not Track preference",
-        schema: ( value ) => value
+        description: "Whether analytics honour the visitor's Do Not Track and Global Privacy Control signals",
+        schema: ( value ) => value !== "false"
     }
 } );
